@@ -9,8 +9,15 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
 gtag('set', 'ads_data_redaction', true);
-try { var tpc = JSON.parse(localStorage.getItem('tp-consent')); if (tpc && tpc.c === 'granted' && Date.now() - tpc.t < 31536e6) gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' }); } catch (e) {}
+try { var tpc = JSON.parse(localStorage.getItem('tp-consent')); if (tpc && tpc.c === 'granted' && Date.now() - tpc.t < 31536e6) gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }); } catch (e) {}
 </script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P3DVR26H');</script>
+<!-- End Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18512644653"></script>
 <script>
 gtag('js', new Date());
@@ -91,6 +98,11 @@ gtag('config', 'AW-18512644653');
 <script src="consent.js" defer></script>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3DVR26H"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 
 <header class="bar" id="bar">
   <div class="frame">
@@ -135,7 +147,7 @@ gtag('config', 'AW-18512644653');
     <p>Für den Versand des Formulars nutzen wir den Dienst Web3Forms. Beim Absenden werden Ihre Formulareingaben und Ihre IP-Adresse an Web3Forms übertragen und von dort per E-Mail an uns weitergeleitet. Weitere Informationen finden Sie in der <a href="https://web3forms.com/privacy" rel="noopener">Datenschutzerklärung von Web3Forms</a>.</p>
 
     <h2>Einwilligung und Speicherung Ihrer Auswahl</h2>
-    <p>Beim ersten Besuch fragen wir Sie in einem Hinweisfenster, ob Sie dem Einsatz von Cookies für das Google Ads Conversion-Tracking zustimmen. Ohne Ihre Zustimmung setzt Google keine Cookies und keine vergleichbaren Kennungen auf Ihrem Gerät (siehe nächster Abschnitt). Ihre Auswahl speichern wir für 12 Monate im lokalen Speicher Ihres Browsers (localStorage), damit wir Sie nicht bei jedem Besuch erneut fragen müssen. Diese Speicherung ist technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+    <p>Beim ersten Besuch fragen wir Sie in einem Hinweisfenster, ob Sie dem Einsatz von Cookies für Google Ads und Google Analytics zustimmen. Ohne Ihre Zustimmung setzt Google keine Cookies und keine vergleichbaren Kennungen auf Ihrem Gerät (siehe nächster Abschnitt). Ihre Auswahl speichern wir für 12 Monate im lokalen Speicher Ihres Browsers (localStorage), damit wir Sie nicht bei jedem Besuch erneut fragen müssen. Diese Speicherung ist technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
     <p>Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen oder erteilen, indem Sie unten auf der Seite auf <strong>„Cookie-Einstellungen“</strong> klicken.</p>
 
     <h2>Google Ads Conversion-Tracking</h2>
@@ -145,8 +157,15 @@ gtag('config', 'AW-18512644653');
     <p><strong>Mit Ihrer Einwilligung</strong> setzt Google zusätzlich Cookies (z. B. „_gcl_au“, „_gcl_aw“) und verarbeitet dabei unter anderem Ihre IP-Adresse, Informationen zu Browser und Gerät, die Kennung des Anzeigenklicks, Datum und Uhrzeit sowie die Information, dass eine Anfrage gesendet wurde. Die Inhalte Ihrer Anfrage (z. B. Name, E-Mail-Adresse oder Nachricht) werden nicht an Google übermittelt. Wir erhalten von Google nur statistische Auswertungen, mit denen wir Sie nicht persönlich identifizieren können. Die Cookies werden in der Regel nach spätestens 90 Tagen gelöscht.</p>
     <p>Rechtsgrundlage für die Verarbeitung mit Cookies ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. In beiden Fällen können Daten an die Google LLC in den USA übermittelt werden. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen finden Sie in der <a href="https://policies.google.com/privacy?hl=de" rel="noopener">Datenschutzerklärung von Google</a> und unter <a href="https://business.safety.google/privacy/" rel="noopener">business.safety.google/privacy</a>.</p>
 
+    <h2>Google Tag Manager</h2>
+    <p>Diese Website nutzt den Google Tag Manager der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Der Tag Manager ist ein Werkzeug, mit dem wir die Google-Dienste auf dieser Website (Google Ads und Google Analytics) verwalten. Er setzt selbst keine Cookies und wertet keine Nutzungsdaten aus. Beim Laden erhält Google jedoch technisch bedingt Ihre IP-Adresse. Die von ihm geladenen Dienste berücksichtigen Ihre Auswahl im Hinweisfenster. Rechtsgrundlage ist unser berechtigtes Interesse an einer einfachen Verwaltung dieser Dienste (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+    <h2>Google Analytics</h2>
+    <p>Mit Ihrer Einwilligung nutzen wir Google Analytics 4 der Google Ireland Limited. Damit werten wir aus, wie Besucher unsere Website nutzen, etwa welche Seiten aufgerufen werden, wie lange Besucher bleiben und ob eine Anfrage gesendet wurde. Google setzt dafür Cookies (z. B. „_ga“) und verarbeitet unter anderem gekürzte IP-Adressen, Informationen zu Browser, Gerät und ungefährem Standort sowie die aufgerufenen Seiten. Die Inhalte Ihrer Anfrage werden nicht übermittelt. Die Daten werden mit Google Ads verknüpft, um den Erfolg unserer Werbung zu messen. Die Cookies werden nach spätestens 14 Monaten gelöscht.</p>
+    <p>Ohne Ihre Einwilligung setzt Google Analytics keine Cookies. Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG, die Sie jederzeit über „Cookie-Einstellungen“ widerrufen können. Dabei können Daten an die Google LLC in den USA übermittelt werden, die nach dem EU-US Data Privacy Framework zertifiziert ist.</p>
+
     <h2>Keine weiteren Tracking-Dienste</h2>
-    <p>Abgesehen vom oben beschriebenen Google Ads Conversion-Tracking verwendet diese Website keine Analyse- oder Tracking-Dienste und bindet keine Inhalte von Drittanbietern wie Karten, Videos oder externe Schriften ein.</p>
+    <p>Abgesehen von den oben beschriebenen Google-Diensten verwendet diese Website keine Analyse- oder Tracking-Dienste und bindet keine Inhalte von Drittanbietern wie Karten, Videos oder externe Schriften ein.</p>
 
     <h2>Personenbezogene Daten</h2>
     <p>Personenbezogene Daten sind Informationen, die dazu genutzt werden können, Ihre Identität zu erfahren. Darunter fallen Informationen wie Ihr Name, Ihre Anschrift oder Ihre Telefonnummer. Sie können dieses Online-Angebot grundsätzlich ohne Offenlegung Ihrer Identität nutzen. Sollten Sie zur Eingabe Ihres Namens, Ihrer E-Mail-Adresse o. Ä. aufgefordert werden, unterliegt es Ihrer freien Entscheidung, ob Sie diese Daten eingeben.</p>
@@ -168,7 +187,7 @@ gtag('config', 'AW-18512644653');
 
     <h2>Änderung unserer Datenschutzerklärung</h2>
     <p>Um zu gewährleisten, dass unsere Datenschutzerklärung stets den aktuellen gesetzlichen Vorgaben entspricht, behalten wir uns jederzeit Änderungen vor. Das gilt auch für den Fall, dass die Datenschutzerklärung aufgrund neuer oder überarbeiteter Leistungen angepasst werden muss. Die neue Datenschutzerklärung gilt dann bei Ihrem nächsten Besuch.</p>
-    <p class="stand">Stand: Oktober 2026</p>
+    <p class="stand">Stand: November 2026</p>
   </div>
 </main>
 

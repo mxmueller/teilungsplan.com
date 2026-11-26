@@ -1,4 +1,4 @@
-/* Einwilligung (Cookie-Banner) und Google-Ads-Conversion-Tracking
+/* Einwilligung (Cookie-Banner), Google-Ads-Conversion-Tracking und Google Tag Manager
    Der Google-Tag selbst steht im <head> jeder Seite (Consent Mode v2, Standard: abgelehnt).
    Hier wird nur die Einwilligung abgefragt, gespeichert und an Google übergeben. */
 (() => {
@@ -17,11 +17,11 @@
   };
   const save = c => { try { localStorage.setItem(KEY, JSON.stringify({ c, t: Date.now() })); } catch {} };
 
-  const grant = () => gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+  const grant = () => gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
   const deny = () => {
-    gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
     // bereits gesetzte Google-Cookies entfernen
-    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_gcl|^_gac|^_ga/.test(n)).forEach(n => {
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_gcl|^_gac|^_ga|^_gid/.test(n)).forEach(n => {
       ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(d => {
         document.cookie = n + '=; Max-Age=0; path=/' + d;
       });
@@ -30,7 +30,8 @@
 
   // Conversion nur bei erfolgreicher Formularübermittlung. Ohne Einwilligung sendet Google
   // laut Consent Mode nur einen cookielosen, anonymisierten Treffer.
-  window.tpLeadConversion = () => gtag('event', 'conversion', { send_to: LEAD });
+  // Zusätzlich ein Ereignis für den Google Tag Manager (z. B. GA4-Schlüsselereignis „generate_lead“).
+  window.tpLeadConversion = () => { gtag('event', 'conversion', { send_to: LEAD }); dataLayer.push({ event: 'generate_lead' }); };
 
   const css = `
   .cc{position:fixed;z-index:50;left:1rem;right:1rem;bottom:1rem;max-width:34rem;margin-left:auto;background:var(--white,#fff);color:var(--ink,#121417);border-radius:var(--r,4px);border-top:4px solid var(--ink,#121417);box-shadow:0 24px 60px -20px rgba(18,20,23,.45);padding:1.5rem;font-size:.95rem;line-height:1.5}
@@ -53,7 +54,7 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-labelledby', 'cc-title');
     box.innerHTML = `<h2 id="cc-title">Datenschutz-Einstellungen</h2>
-      <p>Wir messen über Google Ads, ob unsere Anzeigen zu Anfragen führen. Mit Ihrer Einwilligung setzt Google dafür Cookies und erhält genauere Nutzungsdaten, auch in den USA. Ohne Einwilligung werden keine Cookies gesetzt. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <p>Wir messen mit Google Ads und Google Analytics, ob unsere Anzeigen zu Anfragen führen und wie unsere Website genutzt wird. Mit Ihrer Einwilligung setzt Google dafür Cookies und erhält genauere Nutzungsdaten, auch in den USA. Ohne Einwilligung werden keine Cookies gesetzt. Sie können Ihre Wahl jederzeit über „Cookie-Einstellungen“ unten auf der Seite ändern. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       <div class="cc-btns"><button type="button" class="btn line" data-c="denied">Ablehnen</button><button type="button" class="btn" data-c="granted">Akzeptieren</button></div>`;
     box.addEventListener('click', e => {
       const c = e.target.closest('[data-c]')?.dataset.c;
